@@ -1,9 +1,11 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 
 import 'app_config.dart';
 
-void mainCommon(AppConfig config) {
+void mainCommon(AppConfig config) async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: config.firebaseOptions);
 
   runApp(MyApp(config: config));
 }

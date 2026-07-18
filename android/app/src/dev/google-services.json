@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "350988320489",
+    "project_id": "loop-in-dev-b2c42",
+    "storage_bucket": "loop-in-dev-b2c42.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350988320489:android:0422611824784cf3d57a78",
+        "android_client_info": {
+          "package_name": "com.mo_waled.loop_in"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEeQcjdMcbUGl2YCzD4MKBHuoupy07KZc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

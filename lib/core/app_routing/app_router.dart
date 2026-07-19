@@ -1,0 +1,26 @@
+import 'package:go_router/go_router.dart';
+
+import '../../features/splash/screen/splash_screen.dart';
+
+class AppRouter {
+  static const String splash = '/';
+  static const String home = '/home';
+  static const String main = '/main';
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
+  static const String changePassword = '/change-password';
+  static const String profile = '/profile';
+  static const String chat = '/chat';
+  static const String usersList = '/users-list';
+  static const String friends = '/friends';
+  static const String friendRequests = '/friend-requests';
+  static const String notifications = '/notifications';
+
+  static final GoRouter router = GoRouter(
+    initialLocation: splash,
+    routes: [
+      GoRoute(path: splash, builder: (context, state) => const SplashScreen()),
+    ],
+  );
+}

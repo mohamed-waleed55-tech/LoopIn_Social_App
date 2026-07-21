@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:loop_in/core/app_routing/Routes_names.dart';
+import 'package:loop_in/core/app_routing/app_router.dart';
+import 'package:loop_in/features/splash/widgets/animated_splash_card.dart';
+import 'package:loop_in/features/splash/widgets/splash_background.dart';
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -60,6 +65,15 @@ class _SplashScreenState extends State<SplashScreen>
     );
 
     _controller.forward();
+    _navigate();
+  }
+  
+  void _navigate()async {
+    await Future.delayed(Duration(seconds: 3));
+    print('Navigating to login screen');
+    if(!mounted) {return;}
+      context.goNamed(RoutesNames.login);
+    
   }
 
   @override
@@ -70,10 +84,13 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      body: _SplashBackground(
+      body: SplashBackground(
+        isDark: isDark,
         child: Center(
-          child: _AnimatedSplashCard(
+          child: AnimatedSplashCard(
             fadeAnimation: fadeAnimation,
             slideAnimation: slideAnimation,
             scaleAnimation: scaleAnimation,

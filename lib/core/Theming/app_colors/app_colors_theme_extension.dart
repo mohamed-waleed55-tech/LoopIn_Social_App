@@ -13,7 +13,7 @@ class CustomColorsExtension extends ThemeExtension<CustomColorsExtension> {
   final Color? textPrimaryDark;
   final Color? textSecondaryDark;
   final Color? borderDark;
-
+  final Color? background; // إضافة متغير جديد للخلفية
   CustomColorsExtension({
     this.primary,
     this.secondary,
@@ -27,6 +27,7 @@ class CustomColorsExtension extends ThemeExtension<CustomColorsExtension> {
     required this.textPrimaryDark,
     required this.textSecondaryDark,
     required this.borderDark,
+    this.background, 
   });
 
   @override
@@ -43,6 +44,7 @@ class CustomColorsExtension extends ThemeExtension<CustomColorsExtension> {
     Color? textPrimaryDark,
     Color? textSecondaryDark,
     Color? borderDark,
+    Color? background, // إضافة متغير جديد للخلفية
   }) {
     return CustomColorsExtension(
       primary: primary ?? this.primary,
@@ -57,6 +59,7 @@ class CustomColorsExtension extends ThemeExtension<CustomColorsExtension> {
       textPrimaryDark: textPrimaryDark ?? this.textPrimaryDark,
       textSecondaryDark: textSecondaryDark ?? this.textSecondaryDark,
       borderDark: borderDark ?? this.borderDark,
+      background: background ?? this.background, 
     );
   }
 
@@ -83,6 +86,7 @@ class CustomColorsExtension extends ThemeExtension<CustomColorsExtension> {
         t,
       )!,
       borderDark: Color.lerp(borderDark, other.borderDark, t)!,
+      background: Color.lerp(background, other.background, t),
     );
   }
 }
